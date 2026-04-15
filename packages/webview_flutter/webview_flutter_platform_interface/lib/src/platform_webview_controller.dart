@@ -180,6 +180,20 @@ abstract class PlatformWebViewController extends PlatformInterface {
     );
   }
 
+  /// Configures proxy settings for WebView network requests.
+  Future<void> setProxy(WebViewProxySettings settings) {
+    throw UnimplementedError(
+      'setProxy is not implemented on the current platform',
+    );
+  }
+
+  /// Clears proxy settings used by WebView network requests.
+  Future<void> clearProxy() {
+    throw UnimplementedError(
+      'clearProxy is not implemented on the current platform',
+    );
+  }
+
   /// Sets the [PlatformNavigationDelegate] containing the callback methods that
   /// are called during navigation events.
   Future<void> setPlatformNavigationDelegate(

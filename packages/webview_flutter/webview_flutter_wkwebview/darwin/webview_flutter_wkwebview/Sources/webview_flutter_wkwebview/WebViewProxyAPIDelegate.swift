@@ -80,6 +80,11 @@ class WebViewProxyAPIDelegate: PigeonApiDelegateWKWebView, PigeonApiDelegateUIVi
   func pigeonDefaultConstructor(
     pigeonApi: PigeonApiUIViewWKWebView, initialConfiguration: WKWebViewConfiguration
   ) throws -> WKWebView {
+    if #available(iOS 17.0, macOS 14.0, *) {
+      // Use isolated store per web view instance so proxy mode switches do not
+      // leak between sessions and old view disposals.
+      initialConfiguration.websiteDataStore = WKWebsiteDataStore.nonPersistent()
+    }
     return WebViewImpl(
       api: pigeonApi.pigeonApiWKWebView, registrar: pigeonApi.pigeonRegistrar as! ProxyAPIRegistrar,
       frame: CGRect(), configuration: initialConfiguration)

@@ -161,6 +161,10 @@ class WebKitWebViewControllerCreationParams
 
 /// An implementation of [PlatformWebViewController] with the WebKit api.
 class WebKitWebViewController extends PlatformWebViewController {
+  static const MethodChannel _proxyMethodChannel = MethodChannel(
+    'plugins.flutter.io/webview_flutter_wkwebview/proxy',
+  );
+
   /// Constructs a [WebKitWebViewController].
   WebKitWebViewController(PlatformWebViewControllerCreationParams params)
     : super.implementation(
@@ -555,6 +559,24 @@ class WebKitWebViewController extends PlatformWebViewController {
     await dataStore.removeDataOfTypes(<WebsiteDataType>[
       WebsiteDataType.localStorage,
     ], 0);
+  }
+
+  @override
+  Future<void> setProxy(WebViewProxySettings settings) {
+    return _proxyMethodChannel.invokeMethod<void>('setProxy', <String, Object>{
+      'webViewIdentifier': webViewIdentifier,
+      'host': settings.host,
+      'port': settings.port,
+      'scheme': settings.scheme,
+      'bypassRules': settings.bypassRules,
+    });
+  }
+
+  @override
+  Future<void> clearProxy() {
+    return _proxyMethodChannel.invokeMethod<void>('clearProxy', <String, Object>{
+      'webViewIdentifier': webViewIdentifier,
+    });
   }
 
   @override

@@ -144,6 +144,10 @@ class AndroidWebViewPermissionResourceType
 
 /// Implementation of the [PlatformWebViewController] with the Android WebView API.
 class AndroidWebViewController extends PlatformWebViewController {
+  static const MethodChannel _proxyMethodChannel = MethodChannel(
+    'plugins.flutter.io/webview_flutter_android/proxy',
+  );
+
   /// Creates a new [AndroidWebViewController].
   AndroidWebViewController(PlatformWebViewControllerCreationParams params)
     : super.implementation(
@@ -570,6 +574,21 @@ class AndroidWebViewController extends PlatformWebViewController {
   @override
   Future<void> clearLocalStorage() =>
       _androidWebViewParams.androidWebStorage.deleteAllData();
+
+  @override
+  Future<void> setProxy(WebViewProxySettings settings) {
+    return _proxyMethodChannel.invokeMethod<void>('setProxy', <String, Object>{
+      'host': settings.host,
+      'port': settings.port,
+      'scheme': settings.scheme,
+      'bypassRules': settings.bypassRules,
+    });
+  }
+
+  @override
+  Future<void> clearProxy() {
+    return _proxyMethodChannel.invokeMethod<void>('clearProxy');
+  }
 
   @override
   Future<void> setPlatformNavigationDelegate(

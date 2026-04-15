@@ -234,6 +234,16 @@ class WebViewController {
     return platform.clearLocalStorage();
   }
 
+  /// Configures proxy settings for WebView network requests.
+  Future<void> setProxy(WebViewProxySettings settings) {
+    return platform.setProxy(settings);
+  }
+
+  /// Clears proxy settings used by WebView network requests.
+  Future<void> clearProxy() {
+    return platform.clearProxy();
+  }
+
   /// Runs the given JavaScript in the context of the current page.
   ///
   /// The Future completes with an error if a JavaScript error occurred.
